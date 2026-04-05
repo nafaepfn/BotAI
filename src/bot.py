@@ -778,6 +778,7 @@ async def _handle_channel_dispatch_command(
         await message.reply(error_text)
         return True
     if command is None:
+        # Tidak ada command yang valid, anggap sudah ditangani
         return True
 
     permissions = command.channel.permissions_for(message.guild.me) if message.guild else None
@@ -789,23 +790,18 @@ async def _handle_channel_dispatch_command(
 
     # Cek apakah user ingin forward gambar
     forward_image = False
-    # Deteksi kata kunci forward gambar
     lower_prompt = (prompt or "").lower()
     if any(k in lower_prompt for k in ["kirim gambar", "forward gambar", "kirim file", "kirim attachment", "forward image", "kirim foto"]):
         forward_image = True
 
-    # Jika user reply ke pesan yang ada gambarnya, ambil attachment dari situ
     target_attachments = []
     if forward_image:
-        # Cek attachment di pesan user
         if message.attachments:
             target_attachments = message.attachments
-        # Atau attachment di pesan yang di-reply
         elif message.reference and hasattr(message.reference, "resolved") and isinstance(message.reference.resolved, discord.Message):
             ref_msg = message.reference.resolved
             if ref_msg.attachments:
                 target_attachments = ref_msg.attachments
-        # Atau fetch manual jika belum resolve
         elif message.reference and message.reference.message_id and message.channel:
             try:
                 fetched = await message.channel.fetch_message(message.reference.message_id)
@@ -820,7 +816,6 @@ async def _handle_channel_dispatch_command(
             import io
             import discord
             for att in target_attachments:
-                # Download file ke memory
                 data = await att.read()
                 fileobj = io.BytesIO(data)
                 fileobj.seek(0)

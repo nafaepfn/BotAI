@@ -5,6 +5,7 @@ Bot Grace sekarang dilengkapi dengan kemampuan **analisis gambar berbasis AI** m
 ## ✨ Fitur Image Handling
 
 ### 1. **Analisis Gambar Otomatis**
+
 Kirim gambar atau JPG ke bot, dan Grace akan menganalisisnya secara otomatis:
 
 ```
@@ -15,14 +16,18 @@ Grace: Analisis detail lengkap tentang gambar
 ### 2. **Mode-Mode Analisis**
 
 #### Mode Normal (Default)
+
 Cukup kirim gambar, bot akan memberikan deskripsi lengkap:
+
 ```
 Grace, [kirim gambar]
 → Bot memberikan deskripsi umum gambar
 ```
 
 #### Mode OCR (Baca Teks)
+
 Ekstrak semua teks dari gambar:
+
 ```
 Grace, ocr [kirim gambar]
 Grace, baca teks [kirim gambar]
@@ -30,7 +35,9 @@ Grace, baca teks [kirim gambar]
 ```
 
 #### Mode Ringkasan Visual
+
 Ringkas gambar dalam format poin:
+
 ```
 Grace, ringkas visual [kirim gambar]
 Grace, format poin [kirim gambar]
@@ -38,14 +45,18 @@ Grace, format poin [kirim gambar]
 ```
 
 ### 3. **Multiple Images**
+
 Kirim hingga 3 gambar sekaligus:
+
 ```
 Grace, analisis gambar-gambar ini [3 attachments]
 → Bot menganalisis semua gambar
 ```
 
 ### 4. **Reply dengan Gambar**
+
 Balas pesan yang berisi gambar:
+
 ```
 [Pesan sebelumnya dengan gambar]
 → Grace, apa ini?
@@ -70,6 +81,7 @@ GEMINI_MODEL=gemini-2.5-flash
 ## 📋 Format File yang Didukung
 
 ✅ Supported:
+
 - PNG (.png)
 - JPEG (.jpg, .jpeg)
 - WebP (.webp)
@@ -78,6 +90,7 @@ GEMINI_MODEL=gemini-2.5-flash
 - BMP (.bmp)
 
 ❌ Not supported:
+
 - Dokumen PDF
 - Vektor (SVG)
 - Raw format
@@ -85,21 +98,24 @@ GEMINI_MODEL=gemini-2.5-flash
 ## ⚡ Contoh Penggunaan
 
 ### Contoh 1: Analisis Foto Biasa
+
 ```
 Anda: Grace, apa yang ada di gambar ini? [foto.jpg]
 Grace: Saya melihat sebuah pemandangan alam dengan... [detail lengkap]
 ```
 
 ### Contoh 2: Extract Teks dari Screenshot
+
 ```
 Anda: Grace, salin teksnya ocr [screenshot.png]
 Grace: [copy seluruh teks dari screenshot]
 ```
 
 ### Contoh 3: Analisis Dokumen Scan
+
 ```
 Anda: Grace, ringkas visual dokumen ini [scan.jpg]
-Grace: 
+Grace:
 - Judul: ...
 - Poin Utama: ...
 - Kesimpulan: ...
@@ -109,7 +125,7 @@ Grace:
 
 1. **Ukuran File**: Maks 8 MB per gambar
 2. **Jumlah Gambar**: Maks 3 gambar per request
-3. **Rate Limiting**: 
+3. **Rate Limiting**:
    - User cooldown: 8 detik antar request
    - Global limit: 4 request per menit
 4. **API Key**: Pastikan `GEMINI_API_KEY` sudah diset di `.env`
@@ -118,6 +134,7 @@ Grace:
 ## 🛠️ Troubleshooting
 
 ### Gambar tidak dianalisis
+
 ```
 ✓ Cek: API key sudah benar di .env
 ✓ Cek: Format file support (PNG, JPG, WebP, dll)
@@ -125,6 +142,7 @@ Grace:
 ```
 
 ### "Limit Gemini API sedang tercapai"
+
 ```
 ✓ Tunggu beberapa detik
 ✓ Coba lagi dengan image yang lebih sederhana
@@ -132,6 +150,7 @@ Grace:
 ```
 
 ### "Ukuran gambar terlalu besar"
+
 ```
 ✓ Compress gambar sebelum upload
 ✓ Tools: TinyPNG, ImageOptim, atau kompres manual
@@ -140,6 +159,7 @@ Grace:
 ## 📞 Support
 
 Jika ada masalah:
+
 1. Cek `.env` sudah benar
 2. Lihat error message di console bot
 3. Coba dengan test image yang berbeda
