@@ -16,6 +16,9 @@ from xml.etree import ElementTree
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import discord
+
+# --- Anti-duplikat reply ---
+_PROCESSED_MESSAGE_IDS = set()
 from dotenv import load_dotenv
 import google.generativeai as genai
 
@@ -1320,6 +1323,13 @@ async def on_ready() -> None:
 
 @client.event
 async def on_message(message: discord.Message) -> None:
+
+    # Proteksi anti-duplikat reply
+    if hasattr(message, 'id'):
+        if message.id in _PROCESSED_MESSAGE_IDS:
+            return
+        _PROCESSED_MESSAGE_IDS.add(message.id)
+
     if message.author.bot:
         return
 
